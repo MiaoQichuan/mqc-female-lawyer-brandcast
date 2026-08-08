@@ -1,0 +1,80 @@
+{
+ "format": "wechat9",
+ "kicker": "建工实务",
+ "kicker_en": "CONTRACT",
+ "title": "阴阳合同\n哪一份算数",
+ "subtitle": "结算依据的认定",
+ "cover_asset": "A02",
+ "cta": "以上 7 个要点，供参考。\n具体个案以专业意见为准。",
+ "sections": [
+  {
+   "role": "scene",
+   "asset": "C04",
+   "heading": "问题在哪",
+   "text": "工地上一份中标备案合同，抽屉里还有一份私下签的补充协议，两份价款差了几百万。真到结算的时候，法院认哪一份？这是建工纠纷里最常见的争议之一。"
+  },
+  {
+   "role": "conclusion",
+   "asset": "D02",
+   "heading": "结论",
+   "text": "以备案的中标合同为准。",
+   "note": "这个结论不区分工程大小，也不看双方是不是自愿签的补充协议。只要属于依法必须招标的工程，备案的中标合同就是唯一的结算依据。"
+  },
+  {
+   "role": "elements",
+   "asset": "C07",
+   "heading": "三项实质性内容",
+   "points": [
+    "工程价款",
+    "工程质量",
+    "工期"
+   ]
+  },
+  {
+   "role": "basis",
+   "asset": "B04",
+   "heading": "依据在哪",
+   "text": "必须招标的工程，中标合同要备案，备案那份才是结算依据。这不是当事人可以约定排除的。",
+   "laws": [
+    {
+     "source": "《建设工程施工合同司法解释(一)》第二十二条",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "role": "myth",
+   "asset": "D10",
+   "heading": "常见误区",
+   "points": [
+    "以为签字盖章就有效",
+    "把合同成立和结算依据混为一谈",
+    "以为补充协议能覆盖中标合同"
+   ]
+  },
+  {
+   "role": "exception",
+   "asset": "A08",
+   "heading": "例外情形",
+   "text": "不属于依法必须招标的工程，当事人另行签订的协议可以作为结算依据。所以判断第一步永远是先看这个工程要不要强制招标，而不是先看合同内容。"
+  },
+  {
+   "role": "action",
+   "asset": "B13",
+   "heading": "自查三步",
+   "points": [
+    "确认是否属于必须招标项目",
+    "逐条比对价款、工期、质量条款",
+    "把差异清单固定成书面证据"
+   ]
+  }
+ ],
+ "checkpoint": {
+  "confirmed": true,
+  "fallback": false,
+  "style": "female",
+  "name_source": "default",
+  "closing_source": "user"
+ },
+ "character_set": "female"
+}

@@ -1,0 +1,52 @@
+MIT License
+
+Copyright (c) 2026 缪奇川 (Miao Qichuan)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+关于素材的单独说明 / NOTE ON CHARACTER ASSETS
+
+上面的 MIT 许可覆盖本仓库的**代码、规范文档与配置**。
+
+素材分两套，授权不同：
+
+**主素材集 —— 随代码一起开源，可自由使用**
+`assets/characters-f/`（53 张女律师形象）与 `assets/logo-f.png`。
+作者授权在与代码相同的 MIT 条件下使用、修改与再分发。
+这是本 Skill 的默认素材集（`character_set: female`）。
+
+**扩展位 —— 未开源**
+`assets/characters/` 与 `assets/logo.png` 对应作者的另一套个人 IP 形象，
+**不在 MIT 许可范围内，保留所有权利**。仓库中这一位只包含占位图。
+你可以把自己的一套形象放进这一位。
+
+代码不依赖任何特定形象——它依赖的是 `assets/manifest.yaml` 描述的编号、
+语义标签与坐标。想加你自己的第二套形象，见
+`references/build-your-own-character-set.md`。
+
+The MIT license above covers the CODE, SPECS and CONFIG in this repository.
+
+Artwork in `assets/characters-f/` and `assets/logo-f.png` IS released under the
+same MIT terms — this is the default character set.
+
+Artwork in `assets/characters/` and `assets/logo.png` corresponds to a second
+character set that is the author's personal IP and is NOT MIT-licensed; all
+rights reserved. This repository ships placeholders in that slot only.

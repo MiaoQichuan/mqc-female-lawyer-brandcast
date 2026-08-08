@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+*.bak
+*.orig
+.DS_Store
+
+# 出图产物与选材历史，不进仓库
+out/
+*.skill
+.mqc-usage.json
+layout.json
+
+# 私有标记。存在时表示这是本地私有版（带全部真实素材与真实身份），
+# 测试会跳过「身份必须是占位值」那几条断言。
+.private
+
+# ⚠ 素材目录**不要**用 .gitignore 屏蔽。
+#
+# 曾经这里写过 `assets/characters/*.png`，想借此防止未开源的真实素材被误提交。
+# 但那一位仓库里放的是**占位图**，也一起被挡掉了——别人克隆下来 characters/ 是空的，
+# manifest.yaml 指向不存在的文件，doctor.py 和测试全红。
+#
+# 路径屏蔽分不清「占位图」和「真实素材」（文件名一样）。
+# 正确做法是**按内容判断**：tests/run_checks.py 的 test_opensource_ready 会检查
+# 那一位的图是不是占位图（按灰阶层次数），真实素材混进去会 FAIL。
+# 那条断言才是防线，比 .gitignore 准确。
+
+# 作者本人头像照片，不随代码分发（见 assets/brand/README.md）
+assets/brand/*.png

@@ -1,0 +1,1154 @@
+canvas:
+- 1254
+- 1254
+note: 女版素材索引（53 张，编号与男版一一对应，无 E08）。subject_bbox 与 text_zone 是女版实测值——女版身形构图与男版不同，坐标不能沿用男版。语义标签（name/roles/emotion/use_when）与男版共用，因为同一编号的语义相同。
+roles_legend:
+  scene: 场景——让读者对号入座
+  conclusion: 结论——直接给答案
+  basis: 依据——法条、司法解释、裁判规则
+  elements: 要件——结论成立需要的条件
+  myth: 误区——大多数人想错的地方
+  exception: 例外——什么情况下结论反过来
+  action: 行动——读者能做什么、时效期限
+  closing: 收尾——末页与互动
+  emotion: 情绪——换气用，穿插在严肃内容之间
+assets:
+- id: A01
+  file: characters-f/A01.png
+  name: 自信微笑
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 自信
+  - 肯定
+  use_when:
+  - 结论
+  - 收尾
+  - 开场
+  subject_bbox:
+  - 214
+  - 39
+  - 802
+  - 1215
+  roles:
+  - conclusion
+  - closing
+- id: A02
+  file: characters-f/A02.png
+  name: 思考
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 思考
+  - 分析
+  use_when:
+  - 提出问题
+  - 法律关系分析
+  - 引入争议焦点
+  subject_bbox:
+  - 263
+  - 58
+  - 748
+  - 1144
+  roles:
+  - scene
+  - elements
+- id: A03
+  file: characters-f/A03.png
+  name: 恍然大悟
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 顿悟
+  - 惊喜
+  use_when:
+  - 关键转折
+  - 要点揭示
+  subject_bbox:
+  - 160
+  - 35
+  - 851
+  - 1219
+  roles:
+  - conclusion
+  - action
+- id: A04
+  file: characters-f/A04.png
+  name: 严肃提醒
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 严肃
+  - 警示
+  use_when:
+  - 风险提示
+  - 重要提醒
+  subject_bbox:
+  - 226
+  - 51
+  - 827
+  - 1182
+  roles:
+  - basis
+  - elements
+  - myth
+- id: A05
+  file: characters-f/A05.png
+  name: 无奈扶额
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 无奈
+  - 吐槽
+  use_when:
+  - 常见误区
+  - 情绪共鸣
+  - 踩坑
+  subject_bbox:
+  - 153
+  - 38
+  - 901
+  - 1216
+  roles:
+  - myth
+  - emotion
+- id: A06
+  file: characters-f/A06.png
+  name: 皱眉审视
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 怀疑
+  - 审视
+  use_when:
+  - 质疑说法
+  - 辨析真伪
+  subject_bbox:
+  - 229
+  - 39
+  - 794
+  - 1215
+  roles:
+  - myth
+  - elements
+- id: A07
+  file: characters-f/A07.png
+  name: 温和倾听
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 倾听
+  - 共情
+  use_when:
+  - 理解当事人
+  - 咨询开场
+  subject_bbox:
+  - 247
+  - 29
+  - 799
+  - 1217
+  roles:
+  - scene
+  - closing
+- id: A08
+  file: characters-f/A08.png
+  name: 惊讶意外
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 惊讶
+  - 意外
+  use_when:
+  - 反常识结论
+  - 出人意料
+  subject_bbox:
+  - 182
+  - 33
+  - 859
+  - 1221
+  roles:
+  - scene
+  - exception
+- id: A09
+  file: characters-f/A09.png
+  name: 疲惫无语
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 疲惫
+  - 无语
+  use_when:
+  - 吐槽
+  - 情绪共鸣
+  subject_bbox:
+  - 304
+  - 36
+  - 692
+  - 1218
+  roles:
+  - myth
+  - emotion
+- id: A10
+  file: characters-f/A10.png
+  name: 开怀大笑
+  group: A
+  crop: bust
+  transparent: true
+  emotion:
+  - 开心
+  - 轻松
+  use_when:
+  - 轻松话题
+  - 好消息
+  subject_bbox:
+  - 241
+  - 35
+  - 774
+  - 1200
+  roles:
+  - closing
+  - emotion
+  - action
+- id: B01
+  file: characters-f/B01.png
+  name: 指向镜头
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 强调
+  - 点名
+  use_when:
+  - 直接对读者说
+  - 划重点
+  subject_bbox:
+  - 280
+  - 29
+  - 867
+  - 1225
+  roles:
+  - conclusion
+  - action
+- id: B02
+  file: characters-f/B02.png
+  name: 侧向指引
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 讲解
+  - 引导
+  use_when:
+  - 引出下文
+  - 指向图表
+  subject_bbox:
+  - 100
+  - 51
+  - 1054
+  - 1169
+  roles:
+  - scene
+  - basis
+  - exception
+- id: B03
+  file: characters-f/B03.png
+  name: 举手示意
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 提示
+  - 暂停
+  use_when:
+  - 等一下
+  - 注意事项
+  subject_bbox:
+  - 204
+  - 39
+  - 836
+  - 1215
+  roles:
+  - myth
+  - action
+- id: B04
+  file: characters-f/B04.png
+  name: 翻阅法典
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 查证
+  - 严谨
+  use_when:
+  - 援引法条
+  - 查资料
+  subject_bbox:
+  - 77
+  - 29
+  - 1020
+  - 1202
+  roles:
+  - basis
+- id: B05
+  file: characters-f/B05.png
+  name: 敲笔记本
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 办公
+  - 起草
+  use_when:
+  - 起草文书
+  - 日常工作
+  subject_bbox:
+  - 0
+  - 37
+  - 1254
+  - 1217
+  roles:
+  - action
+- id: B06
+  file: characters-f/B06.png
+  name: 举起手机
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 查看
+  - 线上
+  use_when:
+  - 线上取证
+  - 看消息
+  - 电子证据
+  subject_bbox:
+  - 230
+  - 35
+  - 995
+  - 1216
+  roles:
+  - scene
+  - action
+- id: B07
+  file: characters-f/B07.png
+  name: 竖大拇指
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 赞许
+  - 推荐
+  use_when:
+  - 正确做法
+  - 推荐建议
+  subject_bbox:
+  - 187
+  - 26
+  - 828
+  - 1228
+  roles:
+  - action
+  - closing
+- id: B08
+  file: characters-f/B08.png
+  name: 摆手否定
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 否定
+  - 制止
+  use_when:
+  - 千万别做
+  - 错误做法
+  subject_bbox:
+  - 48
+  - 40
+  - 1160
+  - 1188
+  roles:
+  - myth
+- id: B09
+  file: characters-f/B09.png
+  name: 递交文件
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 交付
+  - 递交
+  use_when:
+  - 提交材料
+  - 立案
+  - 交付成果
+  subject_bbox:
+  - 262
+  - 22
+  - 751
+  - 1186
+  text_zone:
+    x: 432
+    y: 891
+    w: 381
+    h: 240
+    kind: 文件
+    max_chars: 12
+  roles:
+  - action
+- id: B10
+  file: characters-f/B10.png
+  name: 握手
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 合作
+  - 达成
+  use_when:
+  - 达成和解
+  - 签约
+  - 合作
+  subject_bbox:
+  - 98
+  - 0
+  - 933
+  - 1254
+  roles:
+  - closing
+  - action
+- id: B11
+  file: characters-f/B11.png
+  name: 摊手无解
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 无奈
+  - 两难
+  use_when:
+  - 法律空白
+  - 两难处境
+  subject_bbox:
+  - 3
+  - 36
+  - 1249
+  - 1178
+  roles:
+  - exception
+  - myth
+- id: B12
+  file: characters-f/B12.png
+  name: 抱臂靠墙
+  group: B
+  crop: full
+  transparent: true
+  emotion:
+  - 从容
+  - 等待
+  use_when:
+  - 静观其变
+  - 过渡页
+  subject_bbox:
+  - 470
+  - 37
+  - 285
+  - 1185
+  roles:
+  - scene
+  - action
+- id: B13
+  file: characters-f/B13.png
+  name: 书写签字
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 签署
+  - 确认
+  use_when:
+  - 签合同
+  - 签字确认
+  subject_bbox:
+  - 0
+  - 12
+  - 1254
+  - 1232
+  roles:
+  - action
+  - scene
+- id: B14
+  file: characters-f/B14.png
+  name: 敲法槌
+  group: B
+  crop: bust
+  transparent: true
+  emotion:
+  - 裁决
+  - 判决
+  use_when:
+  - 法院判决
+  - 定分止争
+  subject_bbox:
+  - 22
+  - 34
+  - 1027
+  - 1220
+  roles:
+  - conclusion
+  - basis
+- id: C01
+  file: characters-f/C01.png
+  name: 白板前讲解
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 讲解
+  - 授课
+  use_when:
+  - 知识讲解
+  - 课程内容
+  - 要点罗列
+  subject_bbox:
+  - 28
+  - 117
+  - 1208
+  - 1137
+  text_zone:
+    x: 62
+    y: 156
+    w: 498
+    h: 798
+    kind: 白板
+    max_chars: 39
+  roles:
+  - basis
+  - elements
+- id: C02
+  file: characters-f/C02.png
+  name: 举空白牌子
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 展示
+  - 宣告
+  use_when:
+  - 标题页
+  - 口号
+  - 一句话结论
+  subject_bbox:
+  - 222
+  - 34
+  - 839
+  - 1220
+  text_zone:
+    x: 352
+    y: 643
+    w: 549
+    h: 384
+    kind: 牌子
+    max_chars: 13
+  roles:
+  - conclusion
+- id: C03
+  file: characters-f/C03.png
+  name: 讲台演讲
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 演讲
+  - 分享
+  use_when:
+  - 讲座
+  - 课程宣传
+  - 公开发言
+  subject_bbox:
+  - 74
+  - 47
+  - 1053
+  - 1207
+  roles:
+  - basis
+  - scene
+- id: C04
+  file: characters-f/C04.png
+  name: 办公桌咨询
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 咨询
+  - 接待
+  use_when:
+  - 法律咨询
+  - 一对一沟通
+  subject_bbox:
+  - 0
+  - 18
+  - 1254
+  - 1236
+  roles:
+  - scene
+  - closing
+- id: C05
+  file: characters-f/C05.png
+  name: 法庭陈述
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 陈述
+  - 辩论
+  use_when:
+  - 庭审
+  - 代理意见
+  - 出庭
+  subject_bbox:
+  - 77
+  - 24
+  - 1099
+  - 1230
+  roles:
+  - basis
+  - conclusion
+- id: C06
+  file: characters-f/C06.png
+  name: 电话沟通
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 沟通
+  - 联系
+  use_when:
+  - 电话协商
+  - 联系对方
+  subject_bbox:
+  - 52
+  - 26
+  - 1001
+  - 1228
+  roles:
+  - scene
+  - action
+- id: C07
+  file: characters-f/C07.png
+  name: 放大镜看合同
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 审查
+  - 细看
+  use_when:
+  - 合同审查
+  - 条款陷阱
+  - 尽调
+  subject_bbox:
+  - 154
+  - 18
+  - 980
+  - 1234
+  roles:
+  - elements
+  - action
+- id: C08
+  file: characters-f/C08.png
+  name: 侧身指向右侧留白
+  group: C
+  crop: full
+  transparent: true
+  emotion:
+  - 讲解
+  - 引导
+  use_when:
+  - 图文并排
+  - 大段文字配图
+  - 要点列举
+  subject_bbox:
+  - 7
+  - 66
+  - 661
+  - 1188
+  roles:
+  - basis
+  - elements
+  - exception
+  text_zone:
+    x: 700
+    y: 90
+    w: 520
+    h: 1080
+    kind: 右侧留白
+    max_chars: 120
+- id: C09
+  file: characters-f/C09.png
+  name: 天平旁站立
+  group: C
+  crop: bust
+  transparent: true
+  emotion:
+  - 公正
+  - 权威
+  use_when:
+  - 公平正义
+  - 封面
+  - 品牌页
+  subject_bbox:
+  - 14
+  - 28
+  - 1120
+  - 1226
+  roles:
+  - conclusion
+  - closing
+- id: C10
+  file: characters-f/C10.png
+  name: 攀爬阶梯
+  group: C
+  crop: full
+  transparent: true
+  emotion:
+  - 进阶
+  - 过程
+  use_when:
+  - 流程推进
+  - 维权路径
+  - 分步骤
+  subject_bbox:
+  - 337
+  - 24
+  - 917
+  - 1230
+  roles:
+  - action
+- id: D01
+  file: characters-f/D01.png
+  name: 对话气泡·人在左
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 讲解
+  - 陈述
+  use_when:
+  - 律师观点
+  - 法条解读
+  - 结论输出
+  subject_bbox:
+  - 0
+  - 77
+  - 1215
+  - 1177
+  text_zone:
+    x: 570
+    y: 106
+    w: 600
+    h: 537
+    kind: 对话气泡
+    max_chars: 45
+  roles:
+  - conclusion
+  - basis
+- id: D02
+  file: characters-f/D02.png
+  name: 对话气泡·人在右
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 讲解
+  - 陈述
+  use_when:
+  - 律师观点
+  - 法条解读
+  - 结论输出
+  subject_bbox:
+  - 29
+  - 52
+  - 1225
+  - 1202
+  text_zone:
+    x: 50
+    y: 98
+    w: 642
+    h: 606
+    kind: 对话气泡
+    max_chars: 65
+  roles:
+  - conclusion
+  - basis
+- id: D03
+  file: characters-f/D03.png
+  name: 思考气泡
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 思考
+  - 设问
+  use_when:
+  - 内心疑问
+  - 假设情形
+  - 设问句
+  subject_bbox:
+  - 45
+  - 20
+  - 1165
+  - 1227
+  text_zone:
+    x: 543
+    y: 109
+    w: 546
+    h: 327
+    kind: 思考云
+    max_chars: 20
+  roles:
+  - scene
+- id: D04
+  file: characters-f/D04.png
+  name: 左右对比分屏
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 对比
+  - 二选一
+  use_when:
+  - 两种方案对比
+  - 错误对正确
+  subject_bbox:
+  - 57
+  - 0
+  - 1197
+  - 1254
+  roles:
+  - exception
+  - elements
+- id: D05
+  file: characters-f/D05.png
+  name: 错误示范·叉
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 否定
+  - 警示
+  use_when:
+  - 常见误区
+  - 错误做法
+  - 不可以
+  subject_bbox:
+  - 96
+  - 39
+  - 964
+  - 1179
+  roles:
+  - myth
+- id: D06
+  file: characters-f/D06.png
+  name: 正确示范·圈
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 肯定
+  - 推荐
+  use_when:
+  - 正确做法
+  - 建议
+  - 可以
+  subject_bbox:
+  - 37
+  - 74
+  - 1130
+  - 1180
+  roles:
+  - action
+  - exception
+- id: D07
+  file: characters-f/D07.png
+  name: 三步流程框
+  group: D
+  crop: full
+  transparent: false
+  emotion:
+  - 流程
+  - 步骤
+  use_when:
+  - 三个步骤
+  - 操作流程
+  - 维权三步
+  subject_bbox:
+  - 1
+  - 270
+  - 1231
+  - 730
+  text_zone:
+    x: 1008
+    y: 455
+    w: 210
+    h: 315
+    kind: 流程框
+    max_chars: 8
+    siblings:
+    - x: 694
+      y: 458
+      w: 213
+      h: 309
+    - x: 437
+      y: 457
+      w: 159
+      h: 312
+  roles:
+  - action
+- id: D08
+  file: characters-f/D08.png
+  name: 四格漫画
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 叙事
+  - 分镜
+  use_when:
+  - 完整小故事
+  - 四步演进
+  subject_bbox:
+  - 0
+  - 0
+  - 1254
+  - 1254
+  roles:
+  - scene
+- id: D09
+  file: characters-f/D09.png
+  name: 问号困惑
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 困惑
+  - 设问
+  use_when:
+  - 抛出问题
+  - 开篇设问
+  subject_bbox:
+  - 72
+  - 47
+  - 1014
+  - 1207
+  roles:
+  - scene
+- id: D10
+  file: characters-f/D10.png
+  name: 感叹号警示
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 警示
+  - 紧急
+  use_when:
+  - 高危提醒
+  - 法律红线
+  subject_bbox:
+  - 105
+  - 33
+  - 1140
+  - 1221
+  roles:
+  - myth
+  - action
+- id: D11
+  file: characters-f/D11.png
+  name: 灯泡顿悟
+  group: D
+  crop: bust
+  transparent: false
+  emotion:
+  - 顿悟
+  - 解法
+  use_when:
+  - 解决办法
+  - 破局思路
+  subject_bbox:
+  - 221
+  - 30
+  - 787
+  - 1224
+  roles:
+  - conclusion
+  - action
+- id: D12
+  file: characters-f/D12.png
+  name: 时间轴
+  group: D
+  crop: full
+  transparent: false
+  emotion:
+  - 时序
+  - 期限
+  use_when:
+  - 诉讼时效
+  - 时间节点
+  - 流程时间线
+  subject_bbox:
+  - 13
+  - 197
+  - 1230
+  - 913
+  roles:
+  - action
+- id: E01
+  file: characters-f/E01.png
+  name: 冷汗尴尬
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 尴尬
+  - 心虚
+  use_when:
+  - 尴尬处境
+  - 轻吐槽
+  subject_bbox:
+  - 100
+  - 14
+  - 1084
+  - 1240
+  roles:
+  - myth
+  - emotion
+- id: E02
+  file: characters-f/E02.png
+  name: 黑线无语
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 无语
+  - 一言难尽
+  use_when:
+  - 离谱案例
+  - 强烈吐槽
+  subject_bbox:
+  - 141
+  - 1
+  - 1024
+  - 1253
+  roles:
+  - myth
+  - emotion
+- id: E03
+  file: characters-f/E03.png
+  name: 比心
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 喜爱
+  - 感谢
+  use_when:
+  - 感谢读者
+  - 求关注
+  - 结尾互动
+  subject_bbox:
+  - 231
+  - 31
+  - 796
+  - 1223
+  roles:
+  - closing
+  - action
+- id: E04
+  file: characters-f/E04.png
+  name: OK手势
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 安心
+  - 搞定
+  use_when:
+  - 问题解决
+  - 放心
+  subject_bbox:
+  - 200
+  - 38
+  - 829
+  - 1216
+  roles:
+  - action
+  - closing
+- id: E05
+  file: characters-f/E05.png
+  name: 鼓掌
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 赞赏
+  - 祝贺
+  use_when:
+  - 恭喜
+  - 肯定对方
+  subject_bbox:
+  - 207
+  - 38
+  - 811
+  - 1216
+  roles:
+  - closing
+  - action
+- id: E06
+  file: characters-f/E06.png
+  name: 泪目感动
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 感动
+  - 动情
+  use_when:
+  - 温情案例
+  - 当事人不易
+  subject_bbox:
+  - 242
+  - 21
+  - 811
+  - 1233
+  roles:
+  - emotion
+  - scene
+- id: E07
+  file: characters-f/E07.png
+  name: 呐喊
+  group: E
+  crop: bust
+  transparent: true
+  emotion:
+  - 激动
+  - 呼吁
+  use_when:
+  - 强烈呼吁
+  - 情绪高点
+  subject_bbox:
+  - 0
+  - 0
+  - 1254
+  - 1254
+  roles:
+  - emotion
+  - myth

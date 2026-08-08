@@ -1,0 +1,186 @@
+# 法律数据源注册表
+#
+# 可插拔的意思是：**新增或替换一个数据源，只改这个文件，不动任何代码。**
+# 脚本只读 tier 和 kind 两个字段做校验，不关心具体是哪家产品。
+#
+# 重要前提：Skill 里的 Python 脚本调不了 MCP——MCP 工具是模型调的。
+# 所以取证在模型层做，脚本只负责校验记录的完整性。协议见
+# references/verification.md。
+
+# 信任档位。档位决定一条法条能不能标 verified，见下方 rules。
+tiers:
+  1:
+    name: 官方
+    desc: 立法或司法机关自己发布的原文，单源即可采信
+    can_verify_law: true
+  2:
+    name: 商业库
+    desc: 商业法律数据库。收录全、检索强，但存在收录延迟和版本标注差异，
+          必须记录检索日期与效力状态；单源采信需谨慎，两个不同库一致才等同官方
+    can_verify_law: true
+  3:
+    name: 主体信息
+    desc: 工商、司法涉诉、股权类数据。**不能用来核法条**，只用于核当事人主体
+    can_verify_law: false
+  4:
+    name: 检索辅助
+    desc: 通用搜索、聚合站、法律自媒体。只能当线索，不能作为引用来源
+    can_verify_law: false
+
+sources:
+  # ---- 档位 1：官方 ----
+  - id: flk
+    name: 国家法律法规数据库
+    tier: 1
+    kind: law
+    home: https://flk.npc.gov.cn
+    note: 法律、行政法规、地方性法规的第一顺位来源。有效性状态标注最可靠
+    match: [flk, 国家法律法规, npc]
+
+  - id: court_sc
+    name: 最高人民法院官网
+    tier: 1
+    kind: judicial_interpretation
+    home: https://www.court.gov.cn
+    note: 司法解释、指导性案例、司法政策的第一顺位来源
+    match: [最高人民法院, court.gov, 最高法]
+
+  - id: gov
+    name: 中国政府网
+    tier: 1
+    kind: regulation
+    home: https://www.gov.cn
+    note: 国务院行政法规与部门规章
+    match: [gov.cn, 中国政府网, 国务院]
+
+  # ---- 档位 2：商业库 ----
+  #
+  # 下面的接入信息是 2026-08 实地核过的（官方站点）。工具名标了可信度：
+  #   [官方] = 从官方文档/配置里读到的
+  #   [待实测] = 来自第三方文章，连上后用 tools/list 核实，不要当准的用
+  # 接口会变，连不上先看官方站，别改代码。
+  - id: pkulaw
+    name: 北大法宝
+    tier: 2
+    kind: law
+    home: https://mcp.pkulaw.com
+    docs: https://mcp.pkulaw.com/docs?doc=mcp-integration
+    match: [北大法宝, pkulaw, 法宝, citation_validator, law_recognition]
+    note: >
+      这家是首选。除了常规检索，它有两个专门解决「AI 编法条」的服务，
+      正好对上我们的核实需求，见下面 endpoints 里标 ★ 的两个。
+    auth: Bearer Token（控制台申请，MCP 与 CLI 通用一套鉴权；有免费额度）
+    transport: streamable-http
+    endpoints:                        # [官方] 从 mcp.pkulaw.com 的 mcp.json 读到
+      - {id: pkulaw-citation-validator, url: 'https://apim-gateway.pkulaw.com/pku_citation_validator', use: '★ 引用校验——核对引文是否真实存在、是否被篡改'}
+      - {id: pkulaw-law-recognition,    url: 'https://apim-gateway.pkulaw.com/law_recognition',        use: '★ 法条识别与溯源——从一段话里认出引用了哪条，回溯原文'}
+      - {id: pkulaw-law-search,         url: 'https://apim-gateway.pkulaw.com/mcp-law-search-service', use: '法规语义检索'}
+      - {id: pkulaw-law-keyword,        url: 'https://apim-gateway.pkulaw.com/mcp-law',                use: '法规关键词检索'}
+      - {id: pkulaw-law-item-keyword,   url: 'https://apim-gateway.pkulaw.com/mcp-fatiao',             use: '法条关键词检索'}
+      - {id: pkulaw-case-semantic,      url: 'https://apim-gateway.pkulaw.com/mcp-case-search-service', use: '案例语义检索'}
+      - {id: pkulaw-case-keyword,       url: 'https://apim-gateway.pkulaw.com/mcp-case',               use: '案例关键词检索'}
+      - {id: pkulaw-case-number-recog,  url: 'https://apim-gateway.pkulaw.com/case_number_recognition', use: '案号识别'}
+      - {id: pkulaw-doc-link,           url: 'https://apim-gateway.pkulaw.com/add-doc-link',            use: '给文中引用加原文链接'}
+    tools:                            # [待实测] 来自第三方页面，连上后用 tools/list 核实
+      - {name: get_article,    hint: '给「法规名 + 条号」取条文原文和法规全称'}
+      - {name: search_article, hint: '语义检索，给一段描述取匹配的法条'}
+    cli:                              # [官方] 不经 LLM，脚本可直接调，见 verification.md
+      install: npm install -g @pkulaw/mcp-cli
+      init: pkulaw-mcp init --authorization "Bearer YOUR_TOKEN"
+      example: pkulaw-mcp law-semantic search_article "劳动合同解除"
+
+  - id: wolters
+    name: 威科先行
+    tier: 2
+    kind: law
+    home: https://mcp.wkinfo.com.cn
+    match: [威科, wolters, wkinfo, 先行]
+    note: >
+      有 MCP 应用中心（mcp.wkinfo.com.cn），但公开页面没给出工具清单和端点，
+      需要登录后在控制台看。法规与实务指引并重，适合查配套规定和适用要点。
+      **工具名和端点未实测，连上后用 tools/list 核。**
+
+  - id: itslaw
+    name: 无讼 / 其他案例库
+    tier: 2
+    kind: case
+    match: [无讼, itslaw, 案例库]
+
+  # ---- 档位 3：主体信息（不能核法条）----
+  - id: qcc
+    name: 企查查
+    tier: 3
+    kind: entity
+    home: https://openapi.qcc.com
+    match: [企查查, qcc]
+    transport: streamable-http
+    endpoints:                        # [官方] 腾讯云 MCP 广场收录的官方配置
+      - {id: qcc-mcp-server, url: 'https://mcp.qcc.com/basic/stream?key=YOUR_KEY', use: '工商基本信息、股权、关联关系、变更记录'}
+    auth: URL 里带 key（企查查开放平台申请）
+    note: >
+      核当事人主体用：公司是否存续、有没有被吊销、股权结构、资质。
+      **不得用于核法条**，selfcheck R10 会拦。
+
+  - id: tyc
+    name: 天眼查
+    tier: 3
+    kind: entity
+    match: [天眼查, tianyancha, tyc]
+    note: >
+      官方 MCP Server + CLI（@tyc-tech/tyc-cli）。注意它的 tools/list 默认只暴露
+      少量入口工具（搜索、公司画像、能力目录、call_tool / call_tools_batch），
+      上百个业务工具走 tools/call 转发——**所以不能只看 tools/list 就判断它能干什么**。
+      覆盖工商、知产、司法风险、董监高。同样不得用于核法条。
+
+  # ---- 档位 4：检索辅助与知识库（不能核法条）----
+  - id: ima
+    name: 腾讯 ima（ima.copilot）
+    tier: 4
+    kind: knowledge_base
+    home: https://ima.qq.com
+    match: [ima, ima.copilot, 腾讯知识库, 艾玛]
+    note: >
+      **这不是法律数据库。** ima 是腾讯的 AI 知识库工作台，索引的是用户自己导入的
+      资料和微信生态的公众号文章。所以它在这套体系里是档位 4，不能作为法条依据。
+
+      但它有两个真实有用的场景：
+
+      ① **调用户自己核实过的材料。** 缪律师自己整理的法条笔记、课件、案例摘录
+      在他的知识库里。这类材料如果他确认过，走采信规则的第三条「用户直接提供原文」，
+      但**必须由用户本人确认**，不能因为它在知识库里就当已核实。
+
+      ② **查自己以前怎么说的。** 他有大量公众号文章，ima 深度索引微信生态。
+      写新内容前查一下同一问题以前的表述，避免前后矛盾——这对持续输出的博主
+      是刚需，也是这个源最不可替代的用途。
+
+      ⚠️ 两个必须警惕的：
+      · **公众号文章不是法条来源**，包括他自己写的。自媒体里的法条引用同样可能有错，
+        拿自己旧文证明新文是循环论证
+      · 目前只见到社区开源的 MCP 实现（如 tencent_ima_mcp），**走 cookie 认证**，
+        要把登录凭证写进配置。官方 Open API 凭证据其说明尚未在服务端实现。
+        账号安全和稳定性风险自行评估，不要用主账号
+    tools_note: 社区实现提供知识库 CRUD 与检索。工具名以实际 tools/list 为准
+
+  - id: web
+    name: 通用检索 / 法律自媒体
+    tier: 4
+    kind: lead
+    match: []
+    note: 只能当线索用来定位应该去哪个官方库查，不能作为引用来源
+
+# 采信规则。selfcheck.py 的 R10 按这些字段判。
+rules:
+  # 能标 verified: true 的三种情况
+  verify_ok:
+    - 单个 tier 1 来源，且记录了效力状态
+    - 两个不同的 tier 2 来源结论一致，且都记录了检索日期
+    - 用户在对话里直接提供了条文原文
+  # 一律不能标 verified: true
+  verify_never:
+    - 只有 tier 3 或 tier 4 来源
+    - 记录里缺 status（效力状态）
+    - 只写了法名没写条号——这种情况本来就不该声称已核实
+  # 必须记录的字段
+  required_fields: [via, tier, status, at]
+  # 效力状态的合法取值。"条号对但已废止"是最隐蔽的错，所以状态是必填项
+  status_enum: [现行有效, 已修订, 已废止, 尚未生效, 未确认]
