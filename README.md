@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Python-3.10+-6B7280" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/Built%20with-Claude-D97757?logo=anthropic&logoColor=white" alt="Built with Claude"/>
   <img src="https://img.shields.io/badge/Claude-Skill-D97757?logo=anthropic&logoColor=white" alt="Claude Skill"/>
-  <img src="https://img.shields.io/badge/tests-208%20checks-6B7280" alt="208 regression guards"/>
+  <img src="https://img.shields.io/badge/tests-216%20checks-6B7280" alt="216 regression guards"/>
   <img src="https://img.shields.io/badge/%E5%BD%A2%E8%B1%A1%E7%B4%A0%E6%9D%90-53%20%E5%BC%A0-991B1B" alt="53 张形象素材"/>
   <img src="https://img.shields.io/badge/output-%E4%B9%9D%E5%AE%AB%E6%A0%BC%20%C2%B7%20%E5%B0%8F%E7%BA%A2%E4%B9%A6%20%C2%B7%20%E5%85%AC%E4%BC%97%E5%8F%B7%20%C2%B7%20%E9%95%BF%E5%9B%BE-991B1B" alt="输出形态"/>
   <img src="https://img.shields.io/badge/%E6%A0%A1%E9%AA%8C%E8%A7%84%E5%88%99-R1%E2%80%93R14-6B7280" alt="校验规则 R1–R14"/>
@@ -130,7 +130,7 @@ scripts/
   verify_report.py        法条核实清单
 references/               规范文档，Claude 按需读
 examples/                 可运行示例，**唯一真相源**
-tests/run_checks.py       160 项回归，退出码 0/1
+tests/run_checks.py       216 项回归，退出码 0/1
 ```
 
 ## 形象素材

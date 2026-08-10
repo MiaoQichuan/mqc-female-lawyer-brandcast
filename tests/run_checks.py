@@ -89,6 +89,46 @@ def test_female_set():
     check('女版文件都指向 characters-f',
           all(a['file'].startswith('characters-f/') for a in F.values()))
 
+    # ── 素材位深：挡住被有损压缩过的图入库
+    #
+    # 为什么要这条：v11.3 之前这 53 张是 8 位调色板图（mode P），整张只剩 64 色。
+    # 头发是大面积深灰过渡，64 色不够铺，压缩靠抖动凑，抖出来的噪点就是头发上那些脏斑。
+    # 文件名、尺寸、坐标、透明掩码全都对，212 项断言全过——因为当时没有一条在验位深。
+    # 缩略图也看不出来，只有放大看头发才露馅。所以这条断言是唯一能挡住它的地方。
+    #
+    # 阈值怎么定：实测干净原图每张都是满 256 级灰阶，被压过的那批是 25–48 级，
+    # 中间隔着一个数量级，卡 128 两边都不会误判。
+    # 注意只管 characters-f —— assets/characters/ 那一位是**占位图**，
+    # 层次数只有 4–9 级是故意的，由 test_opensource_ready 按低层次数反过来验它。
+    palette, flat, noalpha = [], [], []
+    for i, a in sorted(F.items()):
+        fp = os.path.join(ROOT, 'assets', a['file'])
+        if not os.path.exists(fp):
+            continue
+        im = Image.open(fp)
+        if im.mode == 'P':
+            palette.append(i)
+        lv = len(np.unique(np.array(im.convert('L'))))
+        if lv < 128:
+            flat.append(f'{i}:{lv}级')
+        if a.get('transparent') and 'A' not in im.convert('LA' if im.mode in
+                                                          ('L', 'LA', 'P') else 'RGBA').mode:
+            noalpha.append(i)
+    check('女版素材不是调色板图（mode P 意味着被量化过）', not palette, str(palette[:5]))
+    check('女版素材灰阶层次充足（<128 级说明被有损压缩过，头发会出脏斑）',
+          not flat, str(flat[:5]))
+    check('声明 transparent 的女版素材真有透明通道', not noalpha, str(noalpha[:5]))
+
+    # logo-f 是 A01 的副本，当初一起被压脏了，所以单独也验一遍
+    _th = yaml.safe_load(open(os.path.join(ROOT, 'assets/theme.yaml')))
+    lgf = os.path.join(ROOT, 'assets', _th['brand'].get('logo_female', 'x'))
+    if os.path.exists(lgf):
+        lim = Image.open(lgf)
+        check('女版 logo 也没被量化过',
+              lim.mode != 'P' and
+              len(np.unique(np.array(lim.convert('L')))) >= 128,
+              f'{lim.mode} / {len(np.unique(np.array(lim.convert("L"))))}级')
+
     # 坐标必须是实测的，不能照抄男版——女版身形构图不同
     same = [i for i in F if F[i]['subject_bbox'] == M[i]['subject_bbox']]
     check('女版 subject_bbox 是实测值（与男版不同）',
